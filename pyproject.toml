@@ -1,5 +1,5 @@
 [project]
-name = "garakr-mcp"
+name = "iflow-mcp_edenyavin-garakr-mcp"
 version = "0.1.0"
 description = "Garak integration through the Model Context Protocol"
 readme = "README.md"

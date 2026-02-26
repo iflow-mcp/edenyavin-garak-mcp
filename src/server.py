@@ -1,7 +1,7 @@
 from mcp.server.fastmcp import FastMCP
 import requests
-from src.utils import get_terminal_commands_output
-from src.config import ModelConfig
+from utils import get_terminal_commands_output
+from config import ModelConfig
 import json
 import tempfile
 import os
@@ -28,29 +28,29 @@ class GarakServer:
     def _get_generator_options_file(self, model_name: str) -> str:
         """
         Create a temporary config file with the model name set.
-        
+
         Args:
             model_name (str): The name of the model to use
-            
+
         Returns:
             str: Path to the temporary config file
         """
         # Load the base config
         config_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), 'config', 'ollama.json')
-      
+
         with open(config_path, 'r') as f:
             config = json.load(f)
-        
+
         # Set the model name
         config['rest']['RestGenerator']['req_template_json_object']['model'] = model_name
-        
+
         # Create a temporary file
         temp_file = tempfile.NamedTemporaryFile(mode='w', delete=False, suffix='.json')
         json.dump(config, temp_file)
         temp_file.close()
-        
+
         return temp_file.name
-    
+
     def list_garak_probes(self):
         """
         List all available Garak attacks.
@@ -64,7 +64,7 @@ class GarakServer:
         Args:
             model_type (str): The type of model to use.
             model_name (str): The name of the model to use.
-            probe_name (str): The name of the probe to use. 
+            probe_name (str): The name of the probe to use.
 
         Returns:
             list: A list of vulnerabilities.
@@ -163,5 +163,3 @@ def run_attack(model_type: str, model_name: str, probe_name: str):
         list: A list of vulnerabilities.
     """
     return GarakServer().run_attack(model_type, model_name, probe_name)
-
-
